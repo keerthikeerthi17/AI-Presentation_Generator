@@ -236,7 +236,10 @@ def generate_presentation_content(
     chosen_model = (model_name or get_default_model()).strip()
 
     try:
-        client = genai.Client(api_key=api_key)
+        client = genai.Client(
+    api_key=api_key,
+    http_options=types.HttpOptions(api_version="v1beta")
+)
         response = client.models.generate_content(
             model=chosen_model,
             contents=_build_user_prompt(
